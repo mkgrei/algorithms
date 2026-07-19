@@ -1,0 +1,94 @@
+/* learn/ page chrome — consumer CSS on top of design-system v0.1.0.
+   Layout-only; every value is a --ds-* semantic token (AGENTS.md rule 1).
+   Unlayered on purpose, same as the system's own gallery chrome. */
+
+.learn-header {
+  align-items: baseline;
+  display: flex;
+  gap: var(--ds-space-4);
+  justify-content: space-between;
+}
+
+.learn-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-2);
+  max-width: 60ch;
+}
+
+.lesson-grid {
+  align-items: start;
+  display: grid;
+  gap: var(--ds-space-5);
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+}
+
+@media (max-width: 900px) {
+  .lesson-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.lesson-cards {
+  display: grid;
+  gap: var(--ds-space-5);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Scroll stage for the drawn structures (graph SVG / flow tree). */
+.board {
+  background: var(--ds-bg-sunken);
+  border-radius: var(--ds-radius-md);
+  overflow-x: auto;
+  padding: var(--ds-space-4);
+}
+
+.board .ds-graph {
+  height: auto;
+  min-width: 420px;
+  width: 100%;
+}
+
+.board-empty {
+  color: var(--ds-text-faint);
+  font-size: var(--ds-font-size-2);
+  padding: var(--ds-space-6);
+  text-align: center;
+}
+
+.legend {
+  align-items: center;
+  color: var(--ds-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--ds-font-size-1);
+  gap: var(--ds-space-3);
+}
+
+/* State panel rows: a label over a badge cluster. */
+.state-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+}
+
+.state-row-label {
+  color: var(--ds-text-muted);
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-font-size-1);
+}
+
+.state-row .ds-cluster {
+  min-height: var(--ds-space-6);
+}
+
+/* Code panel: one span per line so the driver can mark the active one. */
+.code-line {
+  display: block;
+  padding-inline: var(--ds-space-1);
+}
+
+.stat-row {
+  display: flex;
+  gap: var(--ds-space-6);
+}

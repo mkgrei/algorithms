@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>algorithms · learn</title>
+<link rel="stylesheet" href="vendor/design-system.css">
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<div class="ds-shell">
+
+  <nav class="ds-sidebar">
+    <span class="ds-sidebar-heading">algorithms · learn</span>
+    <a class="ds-sidebar-link" href="index.html" aria-current="page">Overview</a>
+    <span class="ds-sidebar-heading">Lessons</span>
+    <a class="ds-sidebar-link" href="graph-traversal.html">Graph traversal — BFS &amp; DFS</a>
+    <a class="ds-sidebar-link" href="bst.html">Binary search tree</a>
+  </nav>
+
+  <main class="ds-shell-main">
+    <div class="ds-stack" style="gap: var(--ds-space-6)">
+
+      <header class="learn-header">
+        <div class="learn-hero">
+          <h1>Learn the algorithms, interactively</h1>
+          <p class="ds-field-description">
+            Step through the repository's own implementations one line at a
+            time and watch the data structures move. A prototype built
+            entirely with our design system — every color, spacing and
+            component comes from <code>design-system v0.1.0</code>.
+          </p>
+        </div>
+        <label class="ds-checkbox">
+          <input type="checkbox" id="theme-toggle"> Force dark
+        </label>
+      </header>
+
+      <div class="ds-callout" data-variant="info">
+        <div class="ds-callout-title">Two lessons to get the feel</div>
+        <span>Each lesson pairs the real Python source from this repository with a
+        live picture of the structure. Press <strong>Step</strong> to execute
+        one line, or <strong>Play</strong> to watch the whole run.</span>
+      </div>
+
+      <div class="lesson-cards">
+
+        <section class="ds-card">
+          <h3 class="ds-card-title">Graph traversal — BFS &amp; DFS</h3>
+          <div class="ds-cluster">
+            <span class="ds-badge" data-variant="info">graph</span>
+            <span class="ds-badge">queue vs stack</span>
+            <span class="ds-badge" data-variant="success">beginner</span>
+          </div>
+          <p>
+            The same six-node graph from <code>graph/traversal.py</code>,
+            explored two ways. The only difference in the code is which end
+            of the list you pop — and the picture shows why that changes
+            everything.
+          </p>
+          <dl class="ds-kv">
+            <div class="ds-kv-row"><dt>Source</dt><dd><code>graph/traversal.py</code></dd></div>
+            <div class="ds-kv-row"><dt>Structures</dt><dd>adjacency sets, queue, stack</dd></div>
+          </dl>
+          <footer class="ds-card-footer">
+            <a class="ds-button" data-variant="primary" href="graph-traversal.html">Start lesson</a>
+          </footer>
+        </section>
+
+        <section class="ds-card">
+          <h3 class="ds-card-title">Binary search tree</h3>
+          <div class="ds-cluster">
+            <span class="ds-badge" data-variant="info">tree</span>
+            <span class="ds-badge">ordered insert</span>
+            <span class="ds-badge" data-variant="success">beginner</span>
+          </div>
+          <p>
+            Grow a BST value by value and watch each comparison walk down
+            the tree. Then search it and see why lookups take as many steps
+            as the tree is tall — and why an in-order walk comes out sorted.
+          </p>
+          <dl class="ds-kv">
+            <div class="ds-kv-row"><dt>Source</dt><dd><code>tree/tree.py</code>, <code>tree/bst/</code></dd></div>
+            <div class="ds-kv-row"><dt>Structures</dt><dd>TreeNode, recursion path</dd></div>
+          </dl>
+          <footer class="ds-card-footer">
+            <a class="ds-button" data-variant="primary" href="bst.html">Start lesson</a>
+          </footer>
+        </section>
+
+      </div>
+
+      <section class="ds-card">
+        <h3 class="ds-card-title">How the visuals map to the code</h3>
+        <div class="legend">
+          <span class="ds-badge" data-variant="warning">current</span> the node the highlighted line is looking at
+          <span class="ds-badge" data-variant="info">frontier / path</span> queued for a later visit
+          <span class="ds-badge" data-variant="success">visited</span> done — the algorithm never returns here
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script>
+  const toggle = document.getElementById("theme-toggle");
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  toggle.checked = media.matches;
+  toggle.addEventListener("change", () => {
+    document.documentElement.dataset.theme = toggle.checked ? "dark" : "light";
+  });
+</script>
+</body>
+</html>

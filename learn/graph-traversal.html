@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph traversal — BFS &amp; DFS · algorithms · learn</title>
+<link rel="stylesheet" href="vendor/design-system.css">
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<div class="ds-shell">
+
+  <nav class="ds-sidebar">
+    <span class="ds-sidebar-heading">algorithms · learn</span>
+    <a class="ds-sidebar-link" href="index.html">Overview</a>
+    <span class="ds-sidebar-heading">Lessons</span>
+    <a class="ds-sidebar-link" href="graph-traversal.html" aria-current="page">Graph traversal — BFS &amp; DFS</a>
+    <a class="ds-sidebar-link" href="bst.html">Binary search tree</a>
+  </nav>
+
+  <main class="ds-shell-main">
+    <div class="ds-stack" style="gap: var(--ds-space-6)">
+
+      <header class="learn-header">
+        <div class="learn-hero">
+          <h1>Graph traversal — BFS &amp; DFS</h1>
+          <p class="ds-field-description">
+            One loop, two orders. BFS pops from the <em>front</em> of the
+            list (a queue) and spreads level by level; DFS pops from the
+            <em>back</em> (a stack) and dives as deep as it can first.
+          </p>
+        </div>
+        <label class="ds-checkbox">
+          <input type="checkbox" id="theme-toggle"> Force dark
+        </label>
+      </header>
+
+      <!-- Algorithm + start node -->
+      <div class="ds-cluster" style="align-items: flex-end; gap: var(--ds-space-5)">
+        <fieldset class="ds-choice" style="flex: 1; min-width: 320px">
+          <legend class="ds-field-label">Algorithm</legend>
+          <label class="ds-choice-option">
+            <input type="radio" name="algo" value="bfs" checked>
+            <span class="ds-choice-body">
+              <span class="ds-choice-title">Breadth-first (queue)</span>
+              <code>node = queue.pop(0)</code> — first in, first out
+            </span>
+          </label>
+          <label class="ds-choice-option">
+            <input type="radio" name="algo" value="dfs">
+            <span class="ds-choice-body">
+              <span class="ds-choice-title">Depth-first (stack)</span>
+              <code>node = stack.pop()</code> — last in, first out
+            </span>
+          </label>
+        </fieldset>
+        <div class="ds-field" style="min-width: 160px">
+          <label class="ds-field-label" for="start-node">Start node</label>
+          <select class="ds-select-native" id="start-node">
+            <option selected>A</option><option>B</option><option>C</option>
+            <option>D</option><option>E</option><option>F</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="lesson-grid">
+
+        <!-- Left column: the graph + controls + code -->
+        <div class="ds-stack" style="gap: var(--ds-space-5)">
+
+          <section class="ds-card">
+            <h3 class="ds-card-title">The graph from <code>graph/traversal.py</code></h3>
+            <div class="board">
+              <!-- Emitted by design-system scripts/graph-svg.mjs; arrowheads
+                   removed because this graph is undirected. -->
+              <svg class="ds-graph" viewBox="0 0 360 92" role="img" aria-label="Undirected graph with nodes A through F from graph/traversal.py" xmlns="http://www.w3.org/2000/svg">
+                <g class="ds-graph-viewport">
+                  <g class="ds-graph-edges">
+                    <path class="ds-graph-edge" data-edge="A-B" d="M52,46 C80,46 80,69 108,69"/>
+                    <path class="ds-graph-edge" data-edge="A-C" d="M52,46 C80,46 80,23 108,23"/>
+                    <path class="ds-graph-edge" data-edge="A-F" d="M52,46 C180,46 180,46 308,46"/>
+                    <path class="ds-graph-edge" data-edge="B-D" d="M152,69 C180,69 180,23 208,23"/>
+                    <path class="ds-graph-edge" data-edge="B-E" d="M152,69 C180,69 180,69 208,69"/>
+                    <path class="ds-graph-edge" data-edge="C-F" d="M152,23 C230,23 230,46 308,46"/>
+                    <path class="ds-graph-edge" data-edge="E-F" d="M252,69 C280,69 280,46 308,46"/>
+                  </g>
+                  <g class="ds-graph-nodes">
+                    <g class="ds-graph-node" data-id="A" transform="translate(8,31)"><rect class="ds-graph-node-box" width="44" height="30"/><text class="ds-graph-label" x="22" y="15">A</text></g>
+                    <g class="ds-graph-node" data-id="C" transform="translate(108,8)"><rect class="ds-graph-node-box" width="44" height="30"/><text class="ds-graph-label" x="22" y="15">C</text></g>
+                    <g class="ds-graph-node" data-id="B" transform="translate(108,54)"><rect class="ds-graph-node-box" width="44" height="30"/><text class="ds-graph-label" x="22" y="15">B</text></g>
+                    <g class="ds-graph-node" data-id="D" transform="translate(208,8)"><rect class="ds-graph-node-box" width="44" height="30"/><text class="ds-graph-label" x="22" y="15">D</text></g>
+                    <g class="ds-graph-node" data-id="E" transform="translate(208,54)"><rect class="ds-graph-node-box" width="44" height="30"/><text class="ds-graph-label" x="22" y="15">E</text></g>
+                    <g class="ds-graph-node" data-id="F" transform="translate(308,31)"><rect class="ds-graph-node-box" width="44" height="30"/><text class="ds-graph-label" x="22" y="15">F</text></g>
+                  </g>
+                </g>
+              </svg>
+            </div>
+            <div class="legend">
+              <span class="ds-badge" data-variant="warning">current</span>
+              <span class="ds-badge" data-variant="info">in frontier</span>
+              <span class="ds-badge" data-variant="success">visited</span>
+              <span>edges not touching the current node fade</span>
+            </div>
+          </section>
+
+          <section class="ds-card">
+            <h3 class="ds-card-title">Run it</h3>
+            <div class="ds-cluster">
+              <button class="ds-button" id="btn-reset">⏮ Reset</button>
+              <button class="ds-button" id="btn-back">◀ Back</button>
+              <button class="ds-button" data-variant="primary" id="btn-step">Step ▶</button>
+              <button class="ds-button" id="btn-play">Play ▶▶</button>
+            </div>
+            <progress class="ds-progress" id="run-progress" max="1" value="0">0%</progress>
+            <div class="ds-callout" id="step-note" data-variant="info">
+              <div class="ds-callout-title" id="step-note-title">Ready</div>
+              <span id="step-note-body">Press <strong>Step</strong> to execute the first line.</span>
+            </div>
+          </section>
+
+          <figure class="ds-codeblock">
+            <figcaption class="ds-codeblock-header">
+              <span class="ds-codeblock-label" id="code-label">graph/traversal.py · bfs_traverse</span>
+              <button class="ds-button ds-codeblock-copy" data-variant="ghost" data-size="sm"
+                onclick="navigator.clipboard.writeText(this.closest('.ds-codeblock').querySelector('pre').innerText)">Copy</button>
+            </figcaption>
+            <pre><code id="code-body"></code></pre>
+          </figure>
+
+        </div>
+
+        <!-- Right column: live state -->
+        <div class="ds-stack" style="gap: var(--ds-space-5)">
+
+          <section class="ds-card">
+            <h3 class="ds-card-title">Machine state</h3>
+            <div class="stat-row">
+              <div class="ds-stat">
+                <span class="ds-stat-label">step</span>
+                <span class="ds-stat-value" id="stat-step">0</span>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat-label">visited</span>
+                <span class="ds-stat-value" id="stat-visited">0<span style="font-size: var(--ds-font-size-2); color: var(--ds-text-muted)">/6</span></span>
+              </div>
+            </div>
+            <div class="state-row">
+              <span class="state-row-label" id="frontier-label">queue — pop from the left</span>
+              <div class="ds-cluster" id="frontier-badges"></div>
+            </div>
+            <div class="state-row">
+              <span class="state-row-label">visited set</span>
+              <div class="ds-cluster" id="visited-badges"></div>
+            </div>
+            <div class="state-row">
+              <span class="state-row-label">current node</span>
+              <div class="ds-cluster" id="current-badge"></div>
+            </div>
+          </section>
+
+          <section class="ds-card">
+            <h3 class="ds-card-title">Step log</h3>
+            <ol class="ds-timeline" id="step-log"></ol>
+          </section>
+
+        </div>
+      </div>
+
+      <div class="ds-callout" data-variant="warning">
+        <div class="ds-callout-title">One honest detail</div>
+        <span><code>traversal.py</code> stores neighbours in Python <code>set</code>s,
+        so real runs visit them in arbitrary order. This page iterates
+        neighbours alphabetically so every run is reproducible.</span>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="graph-traversal.js"></script>
+</body>
+</html>

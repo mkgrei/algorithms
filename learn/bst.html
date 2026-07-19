@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary search tree · algorithms · learn</title>
+<link rel="stylesheet" href="vendor/design-system.css">
+<link rel="stylesheet" href="learn.css">
+</head>
+<body>
+<div class="ds-shell">
+
+  <nav class="ds-sidebar">
+    <span class="ds-sidebar-heading">algorithms · learn</span>
+    <a class="ds-sidebar-link" href="index.html">Overview</a>
+    <span class="ds-sidebar-heading">Lessons</span>
+    <a class="ds-sidebar-link" href="graph-traversal.html">Graph traversal — BFS &amp; DFS</a>
+    <a class="ds-sidebar-link" href="bst.html" aria-current="page">Binary search tree</a>
+  </nav>
+
+  <main class="ds-shell-main">
+    <div class="ds-stack" style="gap: var(--ds-space-6)">
+
+      <header class="learn-header">
+        <div class="learn-hero">
+          <h1>Binary search tree</h1>
+          <p class="ds-field-description">
+            Every node keeps smaller values to its left and larger to its
+            right. That single rule makes insert and search a walk from the
+            root: one comparison per level. The tree reads left → right here,
+            so <span class="ds-badge">L</span> children sit on top and
+            <span class="ds-badge">R</span> children below.
+          </p>
+        </div>
+        <label class="ds-checkbox">
+          <input type="checkbox" id="theme-toggle"> Force dark
+        </label>
+      </header>
+
+      <div class="lesson-grid">
+
+        <!-- Left column: tree + controls + code -->
+        <div class="ds-stack" style="gap: var(--ds-space-5)">
+
+          <section class="ds-card">
+            <h3 class="ds-card-title">The tree</h3>
+            <div class="board" id="tree-board">
+              <div class="board-empty">Empty tree — insert a value to plant the root.</div>
+            </div>
+            <div class="legend">
+              <span class="ds-badge" data-variant="warning">comparing</span>
+              <span class="ds-badge" data-variant="info">path taken</span>
+              <span class="ds-badge" data-variant="success">inserted / found</span>
+              <span class="ds-badge" data-variant="danger">dead end</span>
+            </div>
+          </section>
+
+          <section class="ds-card">
+            <h3 class="ds-card-title">Operations</h3>
+            <div class="ds-cluster" style="align-items: flex-end">
+              <div class="ds-field">
+                <label class="ds-field-label" for="value-input">Value (0–99)</label>
+                <input class="ds-input" id="value-input" type="number" min="0" max="99" value="42" style="width: 8ch">
+              </div>
+              <button class="ds-button" data-variant="primary" id="btn-insert">Insert</button>
+              <button class="ds-button" id="btn-search">Search</button>
+              <button class="ds-button" id="btn-random">Insert random ×3</button>
+              <button class="ds-button" id="btn-sample">Load sample tree</button>
+              <button class="ds-button" data-variant="danger" id="btn-clear">Clear</button>
+            </div>
+            <div class="ds-callout" id="op-note" data-variant="info">
+              <div class="ds-callout-title" id="op-note-title">Ready</div>
+              <span id="op-note-body">Insert a few values, then search one and watch the comparisons.</span>
+            </div>
+          </section>
+
+          <figure class="ds-codeblock">
+            <figcaption class="ds-codeblock-header">
+              <span class="ds-codeblock-label" id="code-label">tree/tree.py · TreeNode + insert</span>
+              <button class="ds-button ds-codeblock-copy" data-variant="ghost" data-size="sm"
+                onclick="navigator.clipboard.writeText(this.closest('.ds-codeblock').querySelector('pre').innerText)">Copy</button>
+            </figcaption>
+            <pre><code id="code-body"></code></pre>
+          </figure>
+
+        </div>
+
+        <!-- Right column: live state -->
+        <div class="ds-stack" style="gap: var(--ds-space-5)">
+
+          <section class="ds-card">
+            <h3 class="ds-card-title">Tree state</h3>
+            <div class="stat-row">
+              <div class="ds-stat">
+                <span class="ds-stat-label">nodes</span>
+                <span class="ds-stat-value" id="stat-nodes">0</span>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat-label">height</span>
+                <span class="ds-stat-value" id="stat-height">—</span>
+              </div>
+              <div class="ds-stat">
+                <span class="ds-stat-label">last op</span>
+                <span class="ds-stat-value" id="stat-cmp">—<span style="font-size: var(--ds-font-size-2); color: var(--ds-text-muted)"> cmp</span></span>
+              </div>
+            </div>
+            <div class="state-row">
+              <span class="state-row-label">in-order walk (always sorted — that's the point)</span>
+              <div class="ds-cluster" id="inorder-badges"></div>
+            </div>
+          </section>
+
+          <section class="ds-card">
+            <h3 class="ds-card-title">Step log</h3>
+            <ol class="ds-timeline" id="step-log"></ol>
+          </section>
+
+          <div class="ds-callout">
+            <div class="ds-callout-title">Why height matters</div>
+            <span>Search cost is one comparison per level. The sample tree holds 9
+            nodes at height 3; insert values in sorted order instead and the
+            "tree" degenerates into a height-8 list — that's why balanced
+            trees exist.</span>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="bst.js"></script>
+</body>
+</html>
