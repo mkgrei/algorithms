@@ -69,11 +69,11 @@
         <div class="ds-stack" style="gap: var(--ds-space-5)">
 
           <section class="ds-card">
-            <h3 class="ds-card-title">The graph from <code>graph/traversal.py</code></h3>
+            <h3 class="ds-card-title">The classic <code>traversal.py</code> example graph</h3>
             <div class="board">
               <!-- Emitted by design-system scripts/graph-svg.mjs; arrowheads
                    removed because this graph is undirected. -->
-              <svg class="ds-graph" viewBox="0 0 360 92" role="img" aria-label="Undirected graph with nodes A through F from graph/traversal.py" xmlns="http://www.w3.org/2000/svg">
+              <svg class="ds-graph" viewBox="0 0 360 92" role="img" aria-label="Undirected graph with nodes A through F, the classic traversal.py example" xmlns="http://www.w3.org/2000/svg">
                 <g class="ds-graph-viewport">
                   <g class="ds-graph-edges">
                     <path class="ds-graph-edge" data-edge="A-B" d="M52,46 C80,46 80,69 108,69"/>
@@ -120,7 +120,7 @@
 
           <figure class="ds-codeblock">
             <figcaption class="ds-codeblock-header">
-              <span class="ds-codeblock-label" id="code-label">graph/traversal.py · bfs_traverse</span>
+              <span class="ds-codeblock-label" id="code-label">algorithms/graph/traversal.py · bfs_traverse</span>
               <button class="ds-button ds-codeblock-copy" data-variant="ghost" data-size="sm"
                 onclick="navigator.clipboard.writeText(this.closest('.ds-codeblock').querySelector('pre').innerText)">Copy</button>
             </figcaption>
@@ -168,9 +168,11 @@
 
       <div class="ds-callout" data-variant="warning">
         <div class="ds-callout-title">One honest detail</div>
-        <span><code>traversal.py</code> stores neighbours in Python <code>set</code>s,
-        so real runs visit them in arbitrary order. This page iterates
-        neighbours alphabetically so every run is reproducible.</span>
+        <span>The functions live in <code>algorithms/graph/traversal.py</code>; this
+        six-node graph is the example that historically accompanied them — an
+        adjacency dict of Python <code>set</code>s, whose iteration order is
+        arbitrary. This page iterates neighbours alphabetically so every run
+        is reproducible.</span>
       </div>
 
     </div>

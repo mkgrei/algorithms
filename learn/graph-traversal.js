@@ -1,11 +1,12 @@
-/* Lesson driver: replays graph/traversal.py (bfs_traverse / dfs_traverse)
-   as a precomputed trace of line-by-line snapshots. This script only moves
+/* Lesson driver: replays algorithms/graph/traversal.py (bfs_traverse /
+   dfs_traverse) as a precomputed trace of line-by-line snapshots. This script only moves
    state onto design-system hooks (data-variant, data-faded, badges, timeline
    items) — all styling stays in the system's CSS. */
 
 "use strict";
 
-// Adjacency from graph/traversal.py, neighbours sorted for reproducibility.
+// The classic six-node example graph these functions shipped with (a dict of
+// sets in the original module); neighbours sorted for reproducibility.
 const GRAPH = {
   A: ["B", "C", "F"],
   B: ["A", "D", "E"],
@@ -17,34 +18,40 @@ const GRAPH = {
 
 const SOURCES = {
   bfs: {
-    label: "graph/traversal.py · bfs_traverse",
+    label: "algorithms/graph/traversal.py · bfs_traverse",
     list: "queue",
     lines: [
       "def bfs_traverse(graph, start):",
+      '    """',
+      "    Traversal by breadth first search.",
+      '    """',
       "    visited, queue = set(), [start]",
       "    while queue:",
       "        node = queue.pop(0)",
       "        if node not in visited:",
       "            visited.add(node)",
-      "            for nextNode in graph[node]:",
-      "                if nextNode not in visited:",
-      "                    queue.append(nextNode)",
+      "            for next_node in graph[node]:",
+      "                if next_node not in visited:",
+      "                    queue.append(next_node)",
       "    return visited",
     ],
   },
   dfs: {
-    label: "graph/traversal.py · dfs_traverse",
+    label: "algorithms/graph/traversal.py · dfs_traverse",
     list: "stack",
     lines: [
       "def dfs_traverse(graph, start):",
+      '    """',
+      "    Traversal by depth first search.",
+      '    """',
       "    visited, stack = set(), [start]",
       "    while stack:",
       "        node = stack.pop()",
       "        if node not in visited:",
       "            visited.add(node)",
-      "            for nextNode in graph[node]:",
-      "                if nextNode not in visited:",
-      "                    stack.append(nextNode)",
+      "            for next_node in graph[node]:",
+      "                if next_node not in visited:",
+      "                    stack.append(next_node)",
       "    return visited",
     ],
   },
@@ -60,35 +67,35 @@ function buildTrace(mode, start) {
   const snap = (extra) =>
     steps.push({ frontier: [...frontier], visited: [...visited], current: null, edge: null, ...extra });
 
-  snap({ line: 2, kind: "init", title: "Initialise",
+  snap({ line: 5, kind: "init", title: "Initialise",
     note: `visited = {} and ${list} = [${start}] — only the start node is pending.` });
 
   while (frontier.length) {
     const node = mode === "bfs" ? frontier.shift() : frontier.pop();
-    snap({ line: 4, kind: "pop", current: node, title: `Pop ${node}`,
+    snap({ line: 7, kind: "pop", current: node, title: `Pop ${node}`,
       note: `${list}.pop(${mode === "bfs" ? "0" : ""}) takes ${node} from the ${mode === "bfs" ? "front" : "back"} of the ${list}.` });
     if (!visited.includes(node)) {
       visited.push(node);
-      snap({ line: 6, kind: "visit", current: node, title: `Visit ${node}`,
+      snap({ line: 9, kind: "visit", current: node, title: `Visit ${node}`,
         note: `${node} is new — add it to the visited set.` });
       for (const next of GRAPH[node]) {
         if (!visited.includes(next)) {
           frontier.push(next);
-          snap({ line: 9, kind: "push", current: node, edge: node < next ? `${node}-${next}` : `${next}-${node}`,
+          snap({ line: 12, kind: "push", current: node, edge: node < next ? `${node}-${next}` : `${next}-${node}`,
             title: `Push ${next}`,
             note: `Neighbour ${next} of ${node} is unvisited — append it to the ${list}.` });
         } else {
-          snap({ line: 8, kind: "skip", current: node, edge: node < next ? `${node}-${next}` : `${next}-${node}`,
+          snap({ line: 11, kind: "skip", current: node, edge: node < next ? `${node}-${next}` : `${next}-${node}`,
             title: `Skip ${next}`,
             note: `Neighbour ${next} of ${node} is already visited — nothing to do.` });
         }
       }
     } else {
-      snap({ line: 5, kind: "discard", current: node, title: `Discard ${node}`,
+      snap({ line: 8, kind: "discard", current: node, title: `Discard ${node}`,
         note: `${node} was pushed twice and already visited — drop it and loop.` });
     }
   }
-  snap({ line: 10, kind: "done", title: "Done",
+  snap({ line: 13, kind: "done", title: "Done",
     note: `The ${list} is empty. visited = {${visited.join(", ")}} — order matters, membership is the result.` });
   return steps;
 }

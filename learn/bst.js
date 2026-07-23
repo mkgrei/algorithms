@@ -1,33 +1,54 @@
-/* Lesson driver: BST insert/search (TreeNode from tree/tree.py; descent as
-   in tree/bst/). Each operation is traced into comparison steps, then played
-   back onto the ds-flow tree — this script only toggles design-system hooks
-   (data-variant, badges, timeline items); all styling is the system's CSS. */
+/* Lesson driver: BST insert/search, replaying the BST class from
+   algorithms/tree/bst/bst.py. Each operation is traced into comparison
+   steps, then played back onto the ds-flow tree — this script only toggles
+   design-system hooks (data-variant, badges, timeline items); all styling
+   is the system's CSS. */
 
 "use strict";
 
 const CODE = {
   insert: {
-    label: "tree/tree.py · TreeNode + insert",
+    label: "algorithms/tree/bst/bst.py · BST.insert",
     lines: [
-      "def insert(root, val):",
-      "    if root is None:",
-      "        return TreeNode(val)",
-      "    if val < root.val:",
-      "        root.left = insert(root.left, val)",
-      "    elif val > root.val:",
-      "        root.right = insert(root.right, val)",
-      "    return root",
+      "def insert(self, data):",
+      "    if self.root:",
+      "        return self.recur_insert(self.root, data)",
+      "    else:",
+      "        self.root = Node(data)",
+      "        return True",
+      "",
+      "def recur_insert(self, root, data):",
+      "    if root.data == data:      # The data is already there",
+      "        return False",
+      "    elif data < root.data:     # Go to left root",
+      "        if root.left:          # If left root is a node",
+      "            return self.recur_insert(root.left, data)",
+      "        else:                  # left root is a None",
+      "            root.left = Node(data)",
+      "            return True",
+      "    else:                      # Go to right root",
+      "        if root.right:         # If right root is a node",
+      "            return self.recur_insert(root.right, data)",
+      "        else:",
+      "            root.right = Node(data)",
+      "            return True",
     ],
   },
   search: {
-    label: "tree/bst · iterative search",
+    label: "algorithms/tree/bst/bst.py · BST.search",
     lines: [
-      "def search(root, val):",
-      "    while root:",
-      "        if val == root.val:",
-      "            return root",
-      "        root = root.left if val < root.val else root.right",
-      "    return None",
+      "def search(self, data):",
+      "    return self.recur_search(self.root, data)",
+      "",
+      "def recur_search(self, root, data):",
+      "    if root is None:",
+      "        return False",
+      "    if root.data == data:",
+      "        return True",
+      "    elif data > root.data:     # Go to right root",
+      "        return self.recur_search(root.right, data)",
+      "    else:                      # Go to left root",
+      "        return self.recur_search(root.left, data)",
     ],
   },
 };
@@ -40,8 +61,8 @@ let playing = false;
 function insertTrace(val) {
   const steps = [];
   if (!root) {
-    steps.push({ kind: "insert", node: val, path: [], line: 3, title: `Insert ${val} as root`,
-      note: `The tree is empty, so ${val} becomes the root.` });
+    steps.push({ kind: "insert", node: val, path: [], line: 5, title: `Insert ${val} as root`,
+      note: `The tree is empty — self.root = Node(${val}).` });
     return steps;
   }
   const path = [];
@@ -49,20 +70,20 @@ function insertTrace(val) {
   for (;;) {
     path.push(node.val);
     if (val === node.val) {
-      steps.push({ kind: "duplicate", node: node.val, path: [...path], line: 8,
+      steps.push({ kind: "duplicate", node: node.val, path: [...path], line: 10,
         title: `${val} already exists`,
-        note: `val == root.val — neither branch is taken; the tree keeps unique values.` });
+        note: `root.data == data — recur_insert returns False; the tree keeps unique values.` });
       return steps;
     }
     const goLeft = val < node.val;
-    steps.push({ kind: "compare", node: node.val, path: [...path], line: goLeft ? 5 : 7,
+    steps.push({ kind: "compare", node: node.val, path: [...path], line: goLeft ? 13 : 19,
       title: `${val} ${goLeft ? "<" : ">"} ${node.val} → go ${goLeft ? "left" : "right"}`,
       note: `Recurse into the ${goLeft ? "left" : "right"} subtree of ${node.val}.` });
     const next = goLeft ? node.left : node.right;
     if (!next) {
       steps.push({ kind: "insert", node: val, parent: node.val, dir: goLeft ? "left" : "right",
-        path: [...path], line: 3, title: `Insert ${val}`,
-        note: `The ${goLeft ? "left" : "right"} child of ${node.val} is None — a new TreeNode(${val}) hangs there.` });
+        path: [...path], line: goLeft ? 15 : 21, title: `Insert ${val}`,
+        note: `The ${goLeft ? "left" : "right"} child of ${node.val} is None — root.${goLeft ? "left" : "right"} = Node(${val}).` });
       return steps;
     }
     node = next;
@@ -76,20 +97,20 @@ function searchTrace(val) {
   while (node) {
     path.push(node.val);
     if (val === node.val) {
-      steps.push({ kind: "found", node: node.val, path: [...path], line: 4, title: `Found ${val}`,
-        note: `val == root.val after ${path.length} comparison${path.length > 1 ? "s" : ""}.` });
+      steps.push({ kind: "found", node: node.val, path: [...path], line: 8, title: `Found ${val}`,
+        note: `root.data == data after ${path.length} comparison${path.length > 1 ? "s" : ""} — return True.` });
       return steps;
     }
     const goLeft = val < node.val;
-    steps.push({ kind: "compare", node: node.val, path: [...path], line: 5,
+    steps.push({ kind: "compare", node: node.val, path: [...path], line: goLeft ? 12 : 10,
       title: `${val} ${goLeft ? "<" : ">"} ${node.val} → go ${goLeft ? "left" : "right"}`,
-      note: `Not it — step into the ${goLeft ? "left" : "right"} subtree.` });
+      note: `Not it — recurse into the ${goLeft ? "left" : "right"} subtree.` });
     node = goLeft ? node.left : node.right;
   }
   steps.push({ kind: "missing", node: path[path.length - 1] ?? null, path: [...path], line: 6,
     title: `${val} is not in the tree`,
-    note: path.length ? `Walked off the tree after ${path.length} comparison${path.length > 1 ? "s" : ""} — return None.`
-                      : "The tree is empty — return None." });
+    note: path.length ? `Recursed into a None child after ${path.length} comparison${path.length > 1 ? "s" : ""} — return False.`
+                      : "The tree is empty — return False." });
   return steps;
 }
 
